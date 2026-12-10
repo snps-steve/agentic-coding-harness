@@ -16,6 +16,18 @@
 - **Never delete a branch**, local or remote, and never pass
   `--delete-branch` to `gh pr merge`. Branches stay available for review
   and for anyone else who needs them.
+- **No silently orphaned branches.** Before ending work on a branch — not
+  just before invoking `ship-task` — run `git log main..HEAD` and
+  `git branch -vv`. If a branch carries commits not on `main` and the work
+  on it isn't actively in progress, either run `ship-task` on it now or
+  explicitly tell {{OWNER}} it's a pending/paused branch, named, with its
+  commit count. Don't leave it to be rediscovered later as a surprise. A
+  branch's name must also match the work it actually contains: if a
+  session's work pivots to a different task mid-branch, stop and start a
+  fresh, correctly-named branch for the new work rather than continuing to
+  accumulate it under the old name. Anyone should be able to run
+  `git branch -vv` and immediately tell which local branches are real
+  pending work and which are stale.
 
 ## Commits
 
