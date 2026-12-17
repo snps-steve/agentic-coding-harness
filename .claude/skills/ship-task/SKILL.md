@@ -67,6 +67,10 @@ On a branch of its own (`docs/close-out-<slug>`): set the task's Status to
 `tasks/completed/`, fix every link to it, and commit. Push it and stop, as
 above.
 
+Task closed out. If the next thing is unrelated work, suggest `/clear` now —
+this session's accumulated diffs, test output, and review findings are dead
+weight for a fresh task (`CLAUDE.md` § Session hygiene).
+
 ## Anti-patterns
 
 - ❌ Skipping the review gate because the change "is small"
