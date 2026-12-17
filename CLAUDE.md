@@ -87,3 +87,26 @@ rule: [`.claude/AGENTS_TOPOLOGY.md`](.claude/AGENTS_TOPOLOGY.md). Hooks:
 
 Always keep the four rules at the top of this file word for word, and the
 Iron rules table.
+
+## Session hygiene: suggest `/compact` and `/clear` without being asked
+
+Prompt caching discounts repeated reads of the same context, but cost still
+scales with how much context exists — a session that keeps carrying forward
+now-irrelevant diffs, test output, and review findings pays for that on
+every turn, even at the cache-read discount. {{OWNER}} may chain task after
+task in one sitting rather than stopping between them, so don't wait to be
+asked.
+
+- **A unit of work just finished** (`/ship-task`'s Close-out, or any task
+  file moving to `tasks/completed/`) **and the next thing is unrelated:**
+  say so and suggest `/clear` in that same reply, in one line. Don't
+  suggest it mid-task — losing the thread before the work is actually done
+  costs more (re-reading files, re-deriving state) than it saves.
+- **A single session is dragging** — an extended troubleshooting detour,
+  several review-and-fix cycles, a conversation that's wandered well past
+  the original task — suggest `/compact` as a judgment call, even mid-task:
+  unlike `/clear` it keeps a summary, so it's safe before the work is done.
+  Most short tasks never need this; don't suggest it reflexively on every
+  task regardless of length.
+- This can only ever be a suggestion in the reply, never an automatic
+  action — there's no tool that lets an agent invoke either command itself.
